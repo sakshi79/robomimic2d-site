@@ -1,0 +1,171 @@
+{
+ "runs": [
+  {
+   "experiment": "lift2d_bc_rnn_image",
+   "algo": "bc_rnn",
+   "name": "BC-RNN (GMM)",
+   "modality": "image",
+   "timestamp": "20261117203014",
+   "train_seed": 1,
+   "num_epochs": 300,
+   "steps_per_epoch": 100,
+   "n_episodes": 50,
+   "epochs": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "success": [
+    0.46,
+    0.2,
+    0.34,
+    0.54,
+    0.28,
+    0.54
+   ],
+   "mean_steps": [
+    288.26,
+    343.34,
+    309.06,
+    269.26,
+    339.32,
+    294.7
+   ]
+  },
+  {
+   "experiment": "lift2d_diffusion_policy_image",
+   "algo": "diffusion_policy",
+   "name": "Diffusion Policy (U-Net)",
+   "modality": "image",
+   "timestamp": "20261117202831",
+   "train_seed": 1,
+   "num_epochs": 300,
+   "steps_per_epoch": 100,
+   "n_episodes": 50,
+   "epochs": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "success": [
+    0.98,
+    0.98,
+    0.98,
+    1.0,
+    0.96,
+    0.98
+   ],
+   "mean_steps": [
+    141.6,
+    147.38,
+    146.94,
+    135.34,
+    145.62,
+    141.92
+   ]
+  }
+ ],
+ "dataset": {
+  "path": "lift2d.hdf5",
+  "n_demos": 42,
+  "n_steps": 6650,
+  "mean_length": 158.33333333333334,
+  "min_length": 91,
+  "max_length": 400,
+  "splits": {
+   "train": 34,
+   "valid": 8
+  },
+  "obs_frames": [
+   {
+    "label": "start",
+    "step": 0,
+    "src": "assets/obs_start.png"
+   },
+   {
+    "label": "approach",
+    "step": 30,
+    "src": "assets/obs_approach.png"
+   },
+   {
+    "label": "grasp",
+    "step": 61,
+    "src": "assets/obs_grasp.png"
+   },
+   {
+    "label": "lift",
+    "step": 98,
+    "src": "assets/obs_lift.png"
+   }
+  ]
+ },
+ "max_epoch": 300,
+ "rollouts": [
+  {
+   "experiment": "lift2d_bc_rnn_image",
+   "name": "BC-RNN (GMM)",
+   "modality": "image",
+   "epoch": 300,
+   "seed": 100000,
+   "src": "assets/rollout_lift2d_bc_rnn_image_seed100000.mp4",
+   "success": true,
+   "steps": 150
+  },
+  {
+   "experiment": "lift2d_bc_rnn_image",
+   "name": "BC-RNN (GMM)",
+   "modality": "image",
+   "epoch": 300,
+   "seed": 100001,
+   "src": "assets/rollout_lift2d_bc_rnn_image_seed100001.mp4",
+   "success": false,
+   "steps": 400
+  },
+  {
+   "experiment": "lift2d_bc_rnn_image",
+   "name": "BC-RNN (GMM)",
+   "modality": "image",
+   "epoch": 300,
+   "seed": 100002,
+   "src": "assets/rollout_lift2d_bc_rnn_image_seed100002.mp4",
+   "success": false,
+   "steps": 400
+  },
+  {
+   "experiment": "lift2d_diffusion_policy_image",
+   "name": "Diffusion Policy (U-Net)",
+   "modality": "image",
+   "epoch": 300,
+   "seed": 100000,
+   "src": "assets/rollout_lift2d_diffusion_policy_image_seed100000.mp4",
+   "success": true,
+   "steps": 89
+  },
+  {
+   "experiment": "lift2d_diffusion_policy_image",
+   "name": "Diffusion Policy (U-Net)",
+   "modality": "image",
+   "epoch": 300,
+   "seed": 100001,
+   "src": "assets/rollout_lift2d_diffusion_policy_image_seed100001.mp4",
+   "success": true,
+   "steps": 196
+  },
+  {
+   "experiment": "lift2d_diffusion_policy_image",
+   "name": "Diffusion Policy (U-Net)",
+   "modality": "image",
+   "epoch": 300,
+   "seed": 100002,
+   "src": "assets/rollout_lift2d_diffusion_policy_image_seed100002.mp4",
+   "success": true,
+   "steps": 283
+  }
+ ]
+}

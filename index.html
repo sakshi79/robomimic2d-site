@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoboMimic2D</title>
+<meta name="description" content="Lightweight 2D manipulation benchmarks for policy learning, mirroring the task structure of RoboMimic.">
+<meta property="og:title" content="RoboMimic2D">
+<meta property="og:description" content="Lightweight 2D manipulation benchmarks for policy learning.">
+<meta property="og:image" content="assets/lift2d_poster.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>RoboMimic<span>2D</span></h1>
+      <p>Lightweight 2D manipulation benchmarks for policy learning. RoboMimic's task structure, with physics fast enough to iterate in minutes.</p>
+      <div class="meta">Sakshi Bhatia · Helping Hands Lab, Northeastern University</div>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/sakshi79/robomimic2d">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <a class="btn" href="#results">Results</a>
+        <a class="btn" href="#rollouts">Rollouts</a>
+        <a class="btn" href="#citation">Cite</a>
+      </div>
+    </div>
+    <figure class="demo">
+      <video autoplay muted loop playsinline poster="assets/lift2d_poster.png" aria-label="Teleoperated Lift2D demo: the gripper reaches the block, grasps it and lifts it">
+        <source src="assets/lift2d_demo.mp4" type="video/mp4">
+      </video>
+      <figcaption>Lift2D · teleoperated demo</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="why">
+    <h2>Why 2D</h2>
+    <p>Training and evaluating manipulation policies in 3D simulators is slow: resets, rendering and physics all add up. RoboMimic2D strips the problem to its core question: <strong>can your policy architecture learn contact-rich manipulation from demonstrations?</strong></p>
+    <ul class="plain">
+      <li><strong>Architecture search.</strong> Test a new visual encoder or policy head in minutes.</li>
+      <li><strong>Debugging.</strong> The full 2D state is easy to visualize end to end.</li>
+      <li><strong>Ablations.</strong> Separate failures in perception, planning and control.</li>
+      <li><strong>Generalization.</strong> Object size, mass and friction are all config parameters.</li>
+    </ul>
+  </section>
+
+  <section id="lift2d">
+    <h2>Lift2D</h2>
+    <p class="muted">Reach, grasp and lift a block. The reward matches <a href="https://robomimic.github.io/docs/datasets/robomimic_v0.1.html">RoboMimic's Lift task</a>: 1 while the block is lifted, 0 otherwise.</p>
+    <div class="two">
+      <div class="panel">
+        <dl class="spec">
+          <dt>Obs</dt><dd><code>image</code> 3×96×96, <code>agent_pos</code> (2); <code>info</code> adds block pose and finger gap</dd>
+          <dt>Action</dt><dd>target x, target y (pixels), grip ∈ [−1, 1]</dd>
+          <dt>Control</dt><dd>10 Hz policy, 100 Hz physics, PD-driven base</dd>
+          <dt>Success</dt><dd>block held ≥ 4 px above the floor for 30 steps (3 s)</dd>
+          <dt>Limit</dt><dd>400 steps (40 s), then truncated</dd>
+          <dt>API</dt><dd>Gymnasium 1.x, <code>gym.make("Lift2D-v0")</code></dd>
+        </dl>
+      </div>
+      <div class="panel schematic">
+        <h3>Grip force comes from physics</h3>
+        <svg viewBox="0 0 320 190" role="img" aria-label="Parallel-jaw gripper holding a block: friction on both faces balances gravity">
+          <line x1="20" y1="176" x2="300" y2="176" stroke="var(--line)" stroke-width="2"/>
+          <line x1="160" y1="28" x2="160" y2="56" stroke="var(--sim-link)" stroke-width="3"/>
+          <line x1="117" y1="56" x2="203" y2="56" stroke="var(--sim-link)" stroke-width="3"/>
+          <circle cx="160" cy="28" r="5" fill="var(--sim-link)"/>
+          <rect x="128" y="56" width="14" height="60" rx="2" fill="var(--sim-finger)"/>
+          <rect x="178" y="56" width="14" height="60" rx="2" fill="var(--sim-finger)"/>
+          <rect x="142" y="80" width="36" height="36" rx="2" fill="var(--sim-block)"/>
+          <line x1="96" y1="98" x2="124" y2="98" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M124 98 l-6 -4 v8 z" fill="var(--ink)"/>
+          <line x1="224" y1="98" x2="196" y2="98" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M196 98 l6 -4 v8 z" fill="var(--ink)"/>
+          <text x="60" y="94">F</text><text x="252" y="94">F</text>
+          <line x1="160" y1="122" x2="160" y2="152" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M160 156 l-4 -6 h8 z" fill="var(--ink)"/>
+          <text x="168" y="148">m·g</text>
+          <text x="216" y="40">block 36 px</text>
+          <text x="20" y="40">finger 14×60</text>
+        </svg>
+        <div class="formula">F = S·m·g / (2μ) = 2.5 · 1.0 · 980 / (2 · 2.7) ≈ 454</div>
+        <p class="small">μ = 1.8 × 1.5 (finger × block friction, Pymunk's product rule). A grasp holds only if friction on both faces balances gravity, so there is no attachment shortcut.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>What an image policy sees</h3>
+      <p class="small">Real 96×96 observations from demo 0, shown at 3× with no smoothing. The HUD from the teleop window is kept out of the observation.</p>
+      <div class="obs" id="obs"></div>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>Demonstrations</h2>
+    <p class="muted">Collected by teleoperation with <code>python -m envs2d.lift2d -o data/lift.zarr</code>. Observations are recorded before each action is applied; episode <em>i</em> uses seed <em>i</em>, so every initial layout can be regenerated.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section id="results">
+    <h2>Benchmark results</h2>
+    <p class="muted">Policies are trained with <a href="https://robomimic.github.io/">robomimic</a> v0.5.0 and evaluated in the Gymnasium env on held-out seeds starting at 100000, so no layout overlaps the demos. Each checkpoint is evaluated on <span id="neps">50</span> episodes.</p>
+    <div id="results-body"><p class="small">Loading results…</p></div>
+    <p class="note" id="results-note"><strong>Preliminary.</strong> One training seed per policy. Shaded bands are 95% Wilson intervals. About half the approach-phase steps in these demos are teleop pauses, which BC-RNN learns to copy. Results on cleaned data and the remaining policies (BC, BC-Transformer, low-dim variants) are in progress.</p>
+  </section>
+
+  <section id="rollouts">
+    <h2>Rollouts</h2>
+    <p class="muted">The final reported checkpoint of each policy on the same held-out seeds. Policy sampling is seeded too, so each video is reproducible. These are single samples; the success rates above are the real measure.</p>
+    <div class="rollouts" id="rollout-grid"></div>
+  </section>
+
+  <section id="start">
+    <h2>Quick start</h2>
+    <div class="code"><button class="copy" type="button">Copy</button><pre><span class="c"># install</span>
+git clone https://github.com/sakshi79/robomimic2d.git
+cd robomimic2d
+pip install -r requirements.txt
+
+<span class="c"># teleoperate, and record demos to a zarr replay buffer</span>
+python -m envs2d.lift2d -o data/lift.zarr</pre></div>
+    <div class="code"><button class="copy" type="button">Copy</button><pre>import gymnasium as gym
+import envs2d                      <span class="c"># registers Lift2D-v0</span>
+
+env = gym.make("Lift2D-v0")
+obs, info = env.reset(seed=0)
+obs, reward, terminated, truncated, info = env.step(env.action_space.sample())</pre></div>
+    <div class="code"><button class="copy" type="button">Copy</button><pre><span class="c"># benchmark with robomimic</span>
+pip install "robomimic @ git+https://github.com/ARISE-Initiative/robomimic@v0.5.0" h5py
+python -m scripts.zarr_to_robomimic -i data/lift.zarr -o data/lift2d.hdf5
+python -m robomimic.scripts.split_train_val --dataset data/lift2d.hdf5 --ratio 0.1
+python -m scripts.make_configs --dataset data/lift2d.hdf5
+python -m robomimic.scripts.train --config configs/lift2d/diffusion_policy_image.json
+python -m scripts.eval_policy --run runs/lift2d --summary --episodes 50</pre></div>
+  </section>
+
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <ul class="road">
+      <li><span class="st done">done</span>Lift2D with Pymunk rigid-body physics</li>
+      <li><span class="st done">done</span>Physics-based grip force and grasp detection</li>
+      <li><span class="st done">done</span>Mouse and keyboard teleoperation</li>
+      <li><span class="st done">done</span>Zarr replay buffer for demos</li>
+      <li><span class="st done">done</span>Gymnasium API and <code>register()</code></li>
+      <li><span class="st done">done</span>robomimic benchmark pipeline</li>
+      <li><span class="st">next</span>Full benchmark results, multiple seeds</li>
+      <li><span class="st">next</span>Push2D, Stack2D, PickPlace2D</li>
+      <li><span class="st">next</span>Domain randomization</li>
+      <li><span class="st">next</span>pip-installable package</li>
+    </ul>
+  </section>
+
+  <section id="citation">
+    <h2>Citation</h2>
+    <p class="muted">Part of ongoing research on visual generalization for manipulation policies in the <a href="https://www2.ccs.neu.edu/research/helpinghands/">Helping Hands Lab</a> at Northeastern University, advised by Dr. Robert Platt.</p>
+    <div class="code"><button class="copy" type="button">Copy</button><pre>@software{bhatia2025robomimic2d,
+  author = {Bhatia, Sakshi},
+  title  = {RoboMimic2D: Lightweight 2D Manipulation Benchmarks for Policy Learning},
+  year   = {2025},
+  url    = {https://github.com/sakshi79/robomimic2d}
+}</pre></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">MIT License · Built on <a href="https://www.pymunk.org/">Pymunk</a>, <a href="https://www.pygame.org/">Pygame</a>, <a href="https://gymnasium.farama.org/">Gymnasium</a> and <a href="https://robomimic.github.io/">robomimic</a>.</div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
