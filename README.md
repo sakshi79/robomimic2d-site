@@ -25,6 +25,8 @@ python -m scripts.export_site \
 
 This rewrites `data/results.json`, the observation frames and the rollout videos. Commit and push to publish.
 
+Only `*_seed<N>` runs are exported. The page averages each policy over its training seeds, and the shaded bands span the worst to the best seed. Rollout videos come from the image runs of one training seed (`--rollout-train-seed`, default 1). `--seed` sets the held-out eval seeds for those videos.
+
 The demo video comes from the main repo's GIF:
 
 ```bash

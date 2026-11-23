@@ -110,7 +110,7 @@ th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--li
 th:first-child, td:first-child { text-align: left; }
 th { font-weight: 600; color: var(--ink-2); font-size: 13px; }
 td.num { font-family: var(--font-mono); font-size: 13.5px; }
-td .dim { color: var(--ink-3); }
+td .dim, .tip .dim { color: var(--ink-3); }
 .pol { display: inline-flex; align-items: center; gap: 8px; }
 .sw { width: 14px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
 .sw.band { height: 10px; opacity: .25; }

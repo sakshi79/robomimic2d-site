@@ -108,14 +108,14 @@
 
   <section id="results">
     <h2>Benchmark results</h2>
-    <p class="muted">Policies are trained with <a href="https://robomimic.github.io/">robomimic</a> v0.5.0 and evaluated in the Gymnasium env on held-out seeds starting at 100000, so no layout overlaps the demos. Each checkpoint is evaluated on <span id="neps">50</span> episodes.</p>
+    <p class="muted">Policies are trained with <a href="https://robomimic.github.io/">robomimic</a> v0.5.0 and evaluated in the Gymnasium env on held-out seeds starting at 100000, so no layout overlaps the demos. Each policy is trained with <span id="nseeds">3</span> seeds, and each checkpoint is evaluated on <span id="neps">50</span> episodes.</p>
     <div id="results-body"><p class="small">Loading results…</p></div>
-    <p class="note" id="results-note"><strong>Preliminary.</strong> One training seed per policy. Shaded bands are 95% Wilson intervals. About half the approach-phase steps in these demos are teleop pauses, which BC-RNN learns to copy. Results on cleaned data and the remaining policies (BC, BC-Transformer, low-dim variants) are in progress.</p>
+    <p class="note" id="results-note">Lines are the mean over training seeds; shaded bands span the worst to the best seed. Diffusion Policy stays at 96% or higher at every checkpoint of every seed, with either observation type. BC-RNN is next but swings widely between checkpoints, BC-Transformer peaks near 50%, and plain BC never succeeds on more than 1 of 50 episodes. About half the approach-phase steps in these demos are teleop pauses, which BC-RNN learns to copy.</p>
   </section>
 
   <section id="rollouts">
     <h2>Rollouts</h2>
-    <p class="muted">The final reported checkpoint of each policy on the same held-out seeds. Policy sampling is seeded too, so each video is reproducible. These are single samples; the success rates above are the real measure.</p>
+    <p class="muted">The final reported checkpoint of each image policy, from training seed 1, on the same held-out seeds. Policy sampling is seeded too, so each video is reproducible. These are single samples; the success rates above are the real measure.</p>
     <div class="rollouts" id="rollout-grid"></div>
   </section>
 
@@ -135,11 +135,12 @@ env = gym.make("Lift2D-v0")
 obs, info = env.reset(seed=0)
 obs, reward, terminated, truncated, info = env.step(env.action_space.sample())</pre></div>
     <div class="code"><button class="copy" type="button">Copy</button><pre><span class="c"># benchmark with robomimic</span>
-pip install "robomimic @ git+https://github.com/ARISE-Initiative/robomimic@v0.5.0" h5py
+pip install "robomimic @ git+https://github.com/ARISE-Initiative/robomimic@v0.5.0" h5py wandb
+wandb login
 python -m scripts.zarr_to_robomimic -i data/lift.zarr -o data/lift2d.hdf5
 python -m robomimic.scripts.split_train_val --dataset data/lift2d.hdf5 --ratio 0.1
-python -m scripts.make_configs --dataset data/lift2d.hdf5
-python -m robomimic.scripts.train --config configs/lift2d/diffusion_policy_image.json
+python -m scripts.make_configs --dataset data/lift2d.hdf5   <span class="c"># training seeds 1, 2, 3</span>
+python -m robomimic.scripts.train --config configs/lift2d/diffusion_policy_image_seed1.json
 python -m scripts.eval_policy --run runs/lift2d --summary --episodes 50</pre></div>
   </section>
 
@@ -152,7 +153,7 @@ python -m scripts.eval_policy --run runs/lift2d --summary --episodes 50</pre></d
       <li><span class="st done">done</span>Zarr replay buffer for demos</li>
       <li><span class="st done">done</span>Gymnasium API and <code>register()</code></li>
       <li><span class="st done">done</span>robomimic benchmark pipeline</li>
-      <li><span class="st">next</span>Full benchmark results, multiple seeds</li>
+      <li><span class="st done">done</span>Benchmark results over 3 training seeds</li>
       <li><span class="st">next</span>Push2D, Stack2D, PickPlace2D</li>
       <li><span class="st">next</span>Domain randomization</li>
       <li><span class="st">next</span>pip-installable package</li>
