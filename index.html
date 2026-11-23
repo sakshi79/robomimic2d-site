@@ -56,41 +56,15 @@
   <section id="lift2d">
     <h2>Lift2D</h2>
     <p class="muted">Reach, grasp and lift a block. The reward matches <a href="https://robomimic.github.io/docs/datasets/robomimic_v0.1.html">RoboMimic's Lift task</a>: 1 while the block is lifted, 0 otherwise.</p>
-    <div class="two">
-      <div class="panel">
-        <dl class="spec">
-          <dt>Obs</dt><dd><code>image</code> 3×96×96, <code>agent_pos</code> (2); <code>info</code> adds block pose and finger gap</dd>
-          <dt>Action</dt><dd>target x, target y (pixels), grip ∈ [−1, 1]</dd>
-          <dt>Control</dt><dd>10 Hz policy, 100 Hz physics, PD-driven base</dd>
-          <dt>Success</dt><dd>block held ≥ 4 px above the floor for 30 steps (3 s)</dd>
-          <dt>Limit</dt><dd>400 steps (40 s), then truncated</dd>
-          <dt>API</dt><dd>Gymnasium 1.x, <code>gym.make("Lift2D-v0")</code></dd>
-        </dl>
-      </div>
-      <div class="panel schematic">
-        <h3>Grip force comes from physics</h3>
-        <svg viewBox="0 0 320 190" role="img" aria-label="Parallel-jaw gripper holding a block: friction on both faces balances gravity">
-          <line x1="20" y1="176" x2="300" y2="176" stroke="var(--line)" stroke-width="2"/>
-          <line x1="160" y1="28" x2="160" y2="56" stroke="var(--sim-link)" stroke-width="3"/>
-          <line x1="117" y1="56" x2="203" y2="56" stroke="var(--sim-link)" stroke-width="3"/>
-          <circle cx="160" cy="28" r="5" fill="var(--sim-link)"/>
-          <rect x="128" y="56" width="14" height="60" rx="2" fill="var(--sim-finger)"/>
-          <rect x="178" y="56" width="14" height="60" rx="2" fill="var(--sim-finger)"/>
-          <rect x="142" y="80" width="36" height="36" rx="2" fill="var(--sim-block)"/>
-          <line x1="96" y1="98" x2="124" y2="98" stroke="var(--ink)" stroke-width="1.5"/>
-          <path d="M124 98 l-6 -4 v8 z" fill="var(--ink)"/>
-          <line x1="224" y1="98" x2="196" y2="98" stroke="var(--ink)" stroke-width="1.5"/>
-          <path d="M196 98 l6 -4 v8 z" fill="var(--ink)"/>
-          <text x="60" y="94">F</text><text x="252" y="94">F</text>
-          <line x1="160" y1="122" x2="160" y2="152" stroke="var(--ink)" stroke-width="1.5"/>
-          <path d="M160 156 l-4 -6 h8 z" fill="var(--ink)"/>
-          <text x="168" y="148">m·g</text>
-          <text x="216" y="40">block 36 px</text>
-          <text x="20" y="40">finger 14×60</text>
-        </svg>
-        <div class="formula">F = S·m·g / (2μ) = 2.5 · 1.0 · 980 / (2 · 2.7) ≈ 454</div>
-        <p class="small">μ = 1.8 × 1.5 (finger × block friction, Pymunk's product rule). A grasp holds only if friction on both faces balances gravity, so there is no attachment shortcut.</p>
-      </div>
+    <div class="panel">
+      <dl class="spec">
+        <dt>Obs</dt><dd><code>image</code> 3×96×96, <code>agent_pos</code> (2); <code>info</code> adds block pose and finger gap</dd>
+        <dt>Action</dt><dd>target x, target y (pixels), grip ∈ [−1, 1]</dd>
+        <dt>Control</dt><dd>10 Hz policy, 100 Hz physics, PD-driven base</dd>
+        <dt>Success</dt><dd>block held ≥ 4 px above the floor for 30 steps (3 s)</dd>
+        <dt>Limit</dt><dd>400 steps (40 s), then truncated</dd>
+        <dt>API</dt><dd>Gymnasium 1.x, <code>gym.make("Lift2D-v0")</code></dd>
+      </dl>
     </div>
 
     <div class="panel">
@@ -142,22 +116,6 @@ python -m robomimic.scripts.split_train_val --dataset data/lift2d.hdf5 --ratio 0
 python -m scripts.make_configs --dataset data/lift2d.hdf5   <span class="c"># training seeds 1, 2, 3</span>
 python -m robomimic.scripts.train --config configs/lift2d/diffusion_policy_image_seed1.json
 python -m scripts.eval_policy --run runs/lift2d --summary --episodes 50</pre></div>
-  </section>
-
-  <section id="roadmap">
-    <h2>Roadmap</h2>
-    <ul class="road">
-      <li><span class="st done">done</span>Lift2D with Pymunk rigid-body physics</li>
-      <li><span class="st done">done</span>Physics-based grip force and grasp detection</li>
-      <li><span class="st done">done</span>Mouse and keyboard teleoperation</li>
-      <li><span class="st done">done</span>Zarr replay buffer for demos</li>
-      <li><span class="st done">done</span>Gymnasium API and <code>register()</code></li>
-      <li><span class="st done">done</span>robomimic benchmark pipeline</li>
-      <li><span class="st done">done</span>Benchmark results over 3 training seeds</li>
-      <li><span class="st">next</span>Push2D, Stack2D, PickPlace2D</li>
-      <li><span class="st">next</span>Domain randomization</li>
-      <li><span class="st">next</span>pip-installable package</li>
-    </ul>
   </section>
 
   <section id="citation">

@@ -15,9 +15,7 @@
   --sim: #18161e;
   --sim-ink: #eceef4;
   --sim-ink-2: #a3abc2;
-  --sim-link: #6478a0;
   --sim-finger: #6393ec;
-  --sim-block: #fe7655;
   /* series (fixed order: DP, BC-RNN, BC-Transformer, BC) */
   --s1: #2a78d6;
   --s2: #eb6834;
@@ -79,15 +77,11 @@ p { margin: 0; max-width: 68ch; }
 .muted { color: var(--ink-2); }
 .small { font-size: 14px; color: var(--ink-2); }
 ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
 dl.spec { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-size: 15px; }
 dl.spec dt { color: var(--ink-3); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding-top: 3px; }
 dl.spec dd { margin: 0; min-width: 0; }
-.schematic svg { display: block; width: 100%; height: auto; }
-.schematic text { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-3); }
-.formula { font-family: var(--font-mono); font-size: 13.5px; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; }
 
 /* observations */
 .obs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -150,17 +144,12 @@ details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
 .copy { position: absolute; top: 8px; right: 8px; font: 500 12px var(--font-body); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
 .copy:hover { color: var(--ink); }
 
-.road { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
-.road li { display: flex; gap: 10px; align-items: baseline; }
-.road .st { font-family: var(--font-mono); font-size: 12px; min-width: 44px; color: var(--ink-3); }
-.road .done { color: var(--accent); }
-
 footer { border-top: 1px solid var(--line); padding-block: 24px 40px; font-size: 14px; color: var(--ink-3); }
 
 @media (max-width: 760px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 40px 32px; }
   .demo { justify-self: stretch; max-width: none; }
-  .two, .charts, .road { grid-template-columns: minmax(0, 1fr); }
+  .charts { grid-template-columns: minmax(0, 1fr); }
   .stats, .obs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
