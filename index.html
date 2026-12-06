@@ -84,7 +84,8 @@
     <h2>Benchmark results</h2>
     <p class="muted">Policies are trained with <a href="https://robomimic.github.io/">robomimic</a> v0.5.0 and evaluated in the Gymnasium env on held-out seeds starting at 100000, so no layout overlaps the demos. Each policy is trained with <span id="nseeds">3</span> seeds, and each checkpoint is evaluated on <span id="neps">50</span> episodes.</p>
     <div id="results-body"><p class="small">Loading results…</p></div>
-    <p class="note" id="results-note">Lines are the mean over training seeds; shaded bands span the worst to the best seed. Diffusion Policy stays at 96% or higher at every checkpoint of every seed, with either observation type. BC-RNN is next but swings widely between checkpoints, BC-Transformer peaks near 50%, and plain BC never succeeds on more than 1 of 50 episodes. About half the approach-phase steps in these demos are teleop pauses, which BC-RNN learns to copy.</p>
+    <p class="note" id="results-note">Lines are the mean over training seeds; shaded bands span the worst to the best seed. With images, Diffusion Policy is at 96% or higher from epoch 75 on and at 100% from epoch 150; with low-dim observations it climbs more slowly, to 92–94% over the last three checkpoints. BC-RNN is next but swings by up to 72 points between checkpoints. BC-Transformer averages up to 63% with low-dim observations but only 22% with images. Plain BC, BC-VAE and image BC-GMM never succeed on more than 1 of 50 episodes.</p>
+
   </section>
 
   <section id="rollouts">

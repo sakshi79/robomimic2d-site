@@ -15,8 +15,8 @@ function selectText(node) {
 }
 
 // ---- helpers
-const ALGO_ORDER = ["diffusion_policy", "bc_rnn", "bc_transformer", "bc"];   // color follows the algorithm
-const SHORT = { diffusion_policy: "DP", bc_rnn: "BC-RNN", bc_transformer: "BC-T", bc: "BC" };
+const ALGO_ORDER = ["diffusion_policy", "bc_rnn", "bc_transformer", "bc_gmm", "bc_vae", "bc"];   // color follows the algorithm
+const SHORT = { diffusion_policy: "DP", bc_rnn: "BC-RNN", bc_transformer: "BC-T", bc_gmm: "BC-GMM", bc_vae: "BC-VAE", bc: "BC" };
 const MODALITY = { image: "Image observations", low_dim: "Low-dim observations" };
 const colorOf = algo => `var(--s${Math.max(0, ALGO_ORDER.indexOf(algo)) + 1})`;
 const pct = v => Math.round(v * 100) + "%";

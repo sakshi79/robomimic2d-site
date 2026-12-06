@@ -21,6 +21,8 @@
   --s2: #eb6834;
   --s3: #1baf7a;
   --s4: #eda100;
+  --s5: #8b5cf6;
+  --s6: #d14d8b;
   --font-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -31,14 +33,14 @@
     --bg: #0f1014; --surface: #17181d; --line: #2a2c34; --grid: #22242b;
     --ink: #eceef4; --ink-2: #b4bacb; --ink-3: #868c9c; --accent: #8fa7da; --code-bg: #1d1f26;
     --good: #3cc23c; --bad: #ee6a6a;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; color-scheme: dark;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #9d74f7; --s6: #e0609a; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1014; --surface: #17181d; --line: #2a2c34; --grid: #22242b;
   --ink: #eceef4; --ink-2: #b4bacb; --ink-3: #868c9c; --accent: #8fa7da; --code-bg: #1d1f26;
   --good: #3cc23c; --bad: #ee6a6a;
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; color-scheme: dark;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #9d74f7; --s6: #e0609a; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
